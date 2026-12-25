@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>32 термин — Кәсіби этика (жаттау + квиз)</title>
+<style>
+  :root {
+    --bg:#f6f7fb; --card:#fff; --text:#111827; --muted:#6b7280; --border:#e5e7eb;
+    --accent:#2563eb; --accent-soft:#eff6ff;
+    --ok:#15803d; --ok-soft:#dcfce7;
+    --bad:#b91c1c; --bad-soft:#fee2e2;
+    --warn:#b45309; --warn-soft:#fef3c7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#0f172a; --card:#1e293b; --text:#f1f5f9; --muted:#94a3b8; --border:#334155;
+      --accent:#60a5fa; --accent-soft:#1e3a5f;
+      --ok:#4ade80; --ok-soft:#14532d;
+      --bad:#f87171; --bad-soft:#450a0a;
+      --warn:#fbbf24; --warn-soft:#451a03;
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);padding-bottom:36px;}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:12px 14px 10px;}
+  .wrap{max-width:680px;margin:0 auto;}
+  .top{display:flex;justify-content:space-between;align-items:center;}
+  h1{margin:0;font-size:16px;font-weight:800;}
+  .stat{font-size:12px;color:var(--muted);font-weight:600;}
+  .bar{height:6px;background:var(--border);border-radius:99px;overflow:hidden;margin-top:8px;}
+  .bar>div{height:100%;background:var(--ok);width:0%;transition:width .2s;}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;}
+  .tab{border:1px solid var(--border);background:transparent;color:var(--text);border-radius:10px;padding:8px 4px;font-size:12.5px;font-weight:700;cursor:pointer;}
+  .tab.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+  main{padding:14px 14px 0;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px 16px;box-shadow:0 2px 10px rgba(0,0,0,.04);}
+  .cat{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px;background:var(--accent-soft);color:var(--accent);margin-bottom:10px;}
+  .big{font-size:24px;font-weight:800;margin:10px 0;text-align:center;line-height:1.25;}
+  .sub{font-size:16px;font-weight:650;text-align:center;margin:8px 0;color:var(--accent);}
+  .hook{font-size:13px;color:var(--muted);text-align:center;background:var(--bg);padding:8px 10px;border-radius:10px;margin-top:10px;}
+  .btn{border:none;border-radius:12px;padding:11px 14px;font-size:14px;font-weight:700;cursor:pointer;}
+  .btn-primary{background:var(--accent);color:#fff;width:100%;margin-top:14px;}
+  .btn-ok{background:var(--ok-soft);color:var(--ok);}
+  .btn-warn{background:var(--warn-soft);color:var(--warn);}
+  .btn-ghost{background:var(--bg);color:var(--text);border:1px solid var(--border);}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;}
+  .nav{display:flex;justify-content:space-between;align-items:center;margin-top:12px;}
+  .opt{display:block;width:100%;text-align:left;border:1.5px solid var(--border);background:var(--card);color:var(--text);border-radius:12px;padding:12px 13px;font-size:14.5px;margin-bottom:8px;cursor:pointer;font-weight:600;}
+  .opt.correct{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);}
+  .opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad);}
+  .dir-toggle{display:flex;gap:6px;margin-bottom:10px;}
+  .chip{flex:1;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:10px;padding:7px;font-size:12px;font-weight:600;cursor:pointer;}
+  .chip.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);}
+  table.list{width:100%;border-collapse:collapse;font-size:13.5px;}
+  table.list td{padding:9px 8px;border-bottom:1px solid var(--border);vertical-align:top;}
+  table.list td.t{font-weight:700;width:38%;}
+  .hook-sm{font-size:11.5px;color:var(--muted);margin-top:2px;}
+  .m-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .m-btn{border:1.5px solid var(--border);background:var(--card);color:var(--text);border-radius:10px;padding:10px 8px;font-size:12.5px;font-weight:600;cursor:pointer;min-height:54px;text-align:center;}
+  .m-btn.sel{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);}
+  .m-btn.done{border-color:var(--ok);background:var(--ok-soft);color:var(--ok);opacity:.65;cursor:default;}
+  .m-btn.err{border-color:var(--bad);background:var(--bad-soft);color:var(--bad);}
+  .foot{display:flex;justify-content:space-between;margin-top:12px;font-size:12px;color:var(--muted);}
+  .lnk{background:none;border:none;color:var(--muted);text-decoration:underline;font-size:12px;cursor:pointer;}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <h1>32 термин — жаттау және квиз</h1>
+      <div class="stat" id="stat">0 / 32 жатталды</div>
+    </div>
+    <div class="bar"><div id="bar"></div></div>
+    <div class="tabs">
+      <button class="tab active" data-m="flash">Флешкарта</button>
+      <button class="tab" data-m="quiz">Блиц-тест</button>
+      <button class="tab" data-m="match">Сәйкестендір</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="dir-toggle" id="dirBar">
+    <button class="chip active" data-d="t2d">Термин → Мағына</button>
+    <button class="chip" data-d="d2t">Мағына → Термин</button>
+  </div>
+  <div id="view"></div>
+  <div class="foot">
+    <button class="lnk" id="toggleList">Барлық кесте</button>
+    <div>
+      <button class="lnk" id="shuf">Араластыру</button> ·
+      <button class="lnk" id="rst">Нөлдеу</button>
+    </div>
+  </div>
+</main>
+<script>
+const DATA = [{"id": 1, "term": "Этика", "def": "Адамгершілік қағидалары", "hook": "Жақсы мен жаман; заңнан кеңірек", "cat": "Этика/Кәсіби"}, {"id": 2, "term": "Кәсіби этика", "def": "Маманның жауапкершілігі", "hook": "Мамандықтағы адалдық пен сенім", "cat": "Этика/Кәсіби"}, {"id": 3, "term": "ACM", "def": "Компьютерлік этика", "hook": "IT/есептеу саласы (2018 кодекс)", "cat": "Кодекстер"}, {"id": 4, "term": "IEEE", "def": "Инженерлік жауапкершілік", "hook": "Барлық инженерлерге ортақ кодекс", "cat": "Кодекстер"}, {"id": 5, "term": "SE Code", "def": "Бағдарламалық инженерияның 8 қағидаты", "hook": "Public, Client, Product, Judgment...", "cat": "Кодекстер"}, {"id": 6, "term": "GDPR", "def": "ЕО дербес деректерді қорғау регламенті", "hook": "72 сағат, €10M/2% немесе €20M/4%", "cat": "Дерек"}, {"id": 7, "term": "Data Minimization", "def": "Артық дерек жинамау", "hook": "Тек мақсатқа қажетті минимум", "cat": "Дерек"}, {"id": 8, "term": "Open Source", "def": "Ашық бастапқы код", "hook": "Лицензия шарттарымен қолданылады", "cat": "Лицензия"}, {"id": 9, "term": "MIT", "def": "Икемді лицензия", "hook": "Жабық өнімге болады, copyright сақта", "cat": "Лицензия"}, {"id": 10, "term": "GPL", "def": "Copyleft лицензиясы", "hook": "Туынды кодты да ашып тарату міндетті", "cat": "Лицензия"}, {"id": 11, "term": "Плагиат", "def": "Өзгенің еңбегін иемдену", "hook": "Сілтемесіз көшіру немесе мазмұндау", "cat": "Адалдық"}, {"id": 12, "term": "White Hat", "def": "Рұқсатпен қауіпсіздікті тексеру", "hook": "Жазбаша рұқсат + scope бар", "cat": "Кибер"}, {"id": 13, "term": "Black Hat", "def": "Заңсыз әрекет ететін хакер", "hook": "Рұқсатсыз кіру, зиян/ұрлық", "cat": "Кибер"}, {"id": 14, "term": "CIA", "def": "Құпиялылық, тұтастық, қолжетімділік", "hook": "C = оқу, I = өзгерту, A = өшіру", "cat": "Кибер"}, {"id": 15, "term": "DLP", "def": "Деректердің таралуынан қорғау", "hook": "Утечканы анықтау және бұғаттау", "cat": "Кибер"}, {"id": 16, "term": "BYOD", "def": "Жеке құрылғыны жұмысқа пайдалану", "hook": "Жұмыс контейнері + selective wipe", "cat": "Кибер"}, {"id": 17, "term": "Комплаенс", "def": "Заң мен ережелерді сақтау", "hook": "Айыппұл мен тәуекелді алдын алу", "cat": "Басқару"}, {"id": 18, "term": "Whistleblowing", "def": "Заңсыздық туралы хабарлау", "hook": "Құпиялылық + кек алудан қорғау", "cat": "Басқару"}, {"id": 19, "term": "ISO 27001", "def": "Ақпараттық қауіпсіздік", "hook": "ISMS, тәуекелге бағытталған", "cat": "Стандарт"}, {"id": 20, "term": "ISO 37301", "def": "Комплаенс басқару", "hook": "Tone at the Top, заңға сәйкестік", "cat": "Стандарт"}, {"id": 21, "term": "PDCA", "def": "Жоспарлау, орындау, тексеру, жақсарту", "hook": "Plan → Do → Check → Act", "cat": "Стандарт"}, {"id": 22, "term": "ESG", "def": "Экология, қоғам, басқару", "hook": "Environmental, Social, Governance", "cat": "Басқару"}, {"id": 23, "term": "Algorithmic Bias", "def": "Алгоритмдік бұрмалану", "hook": "GIGO: нашар дерек → әділетсіз ЖИ", "cat": "ЖИ"}, {"id": 24, "term": "Historical Bias", "def": "Тарихи теңсіздік", "hook": "Өткендегі кемсітушілік дерекке сіңген", "cat": "ЖИ"}, {"id": 25, "term": "Representation Bias", "def": "Деректердегі өкілдік теңсіздігі", "hook": "Датасетте белгілі бір топ аз", "cat": "ЖИ"}, {"id": 26, "term": "EU AI Act", "def": "ЖИ-ді реттеу заңы", "hook": "4 тәуекел санаты; €35M/7%", "cat": "ЖИ"}, {"id": 27, "term": "Human Oversight", "def": "Адам бақылауы", "hook": "Формалды емес, тоқтату/өзгерту құқығы", "cat": "ЖИ"}, {"id": 28, "term": "Dark Patterns", "def": "Алаяқ интерфейс", "hook": "Пайдаланушыны алдап істету (UX)", "cat": "UX"}, {"id": 29, "term": "Roach Motel", "def": "Кіру оңай, шығу қиын", "hook": "Жазылу 1 клик, бас тарту — лабиринт", "cat": "UX"}, {"id": 30, "term": "PQC", "def": "Посткванттық криптография", "hook": "SNDL-дан қорғайтын жаңа алгоритмдер", "cat": "Квант/Нейро"}, {"id": 31, "term": "Mental Privacy", "def": "Ойлау құпиялылығы", "hook": "BCI/ми сигналдарын рұқсатсыз оқымау", "cat": "Квант/Нейро"}, {"id": 32, "term": "T-shaped skills", "def": "Терең білім + жан-жақты дағды", "hook": "Тік = IT; көлденең = этика/құқық", "cat": "Дағды"}];
+const KEY = "kasibi_32_terms_v1";
+let st = {
+  mode: "flash", dir: "t2d", order: DATA.map((_, i) => i), idx: 0, rev: false,
+  known: {}, qOpts: [], qItem: null, qAns: null, qOk: 0, qTot: 0,
+  showTable: false,
+  mRound: [], mSelT: null, mSelD: null, mDone: {}, mErr: false
+};
+try { const s = JSON.parse(localStorage.getItem(KEY) || "{}"); if (s.known) st.known = s.known; } catch (e) {}
+function save() { try { localStorage.setItem(KEY, JSON.stringify({ known: st.known })); } catch (e) {} }
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function shuf(a) { const b = a.slice(); for (let i=b.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [b[i],b[j]]=[b[j],b[i]]; } return b; }
+
+function updateStat() {
+  const k = Object.keys(st.known).filter(x => st.known[x]).length;
+  document.getElementById("stat").textContent = k + " / " + DATA.length + " жатталды";
+  document.getElementById("bar").style.width = (k / DATA.length * 100) + "%";
+}
+
+function newMatchRound() {
+  st.mRound = shuf(DATA).slice(0, 6);
+  st.mDefs = shuf(st.mRound.slice());
+  st.mSelT = null; st.mSelD = null; st.mDone = {}; st.mErr = false;
+}
+
+function render() {
+  updateStat();
+  const v = document.getElementById("view");
+  document.getElementById("dirBar").style.display = (st.mode === "match" || st.showTable) ? "none" : "flex";
+
+  if (st.showTable) {
+    v.innerHTML = `<div class="card" style="padding:8px 12px;">
+      <table class="list">${DATA.map(x => `<tr><td class="t">${x.id}. ${esc(x.term)}</td><td>${esc(x.def)}<div class="hook-sm">${esc(x.hook)}</div></td></tr>`).join("")}</table>
+    </div>`;
+    return;
+  }
+
+  if (st.mode === "flash") {
+    const it = DATA[st.order[st.idx]];
+    const front = st.dir === "t2d" ? it.term : it.def;
+    const back = st.dir === "t2d" ? it.def : it.term;
+    v.innerHTML = `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="cat">${esc(it.cat)}</span>
+          <span style="font-size:12px;color:${st.known[it.id] ? "var(--ok)" : "var(--muted)"};font-weight:700;">${st.known[it.id] ? "✓ Жатталды" : (st.idx+1) + " / 32"}</span>
+        </div>
+        <div class="big">${esc(front)}</div>
+        ${st.rev ? `
+          <div style="border-top:1px dashed var(--border);margin-top:14px;padding-top:12px;">
+            <div class="sub">${esc(back)}</div>
+            <div class="hook">💡 ${esc(it.hook)}</div>
+            <div class="row2">
+              <button class="btn btn-warn" id="mRev">↻ Қайталау</button>
+              <button class="btn btn-ok" id="mOk">✓ Жаттадым</button>
+            </div>
+          </div>` : `<button class="btn btn-primary" id="revBtn">Жауапты ашу</button>`}
+      </div>
+      <div class="nav">
+        <button class="btn btn-ghost" id="prev">←</button>
+        <span style="font-size:13px;color:var(--muted);font-weight:600;">${st.idx + 1} / ${DATA.length}</span>
+        <button class="btn btn-ghost" id="next">→</button>
+      </div>`;
+    const rb = document.getElementById("revBtn");
+    if (rb) rb.onclick = () => { st.rev = true; render(); };
+    const ok = document.getElementById("mOk");
+    if (ok) ok.onclick = () => { st.known[it.id] = true; save(); st.rev = false; st.idx = (st.idx+1)%DATA.length; render(); };
+    const mr = document.getElementById("mRev");
+    if (mr) mr.onclick = () => { delete st.known[it.id]; save(); st.rev = false; st.idx = (st.idx+1)%DATA.length; render(); };
+    document.getElementById("prev").onclick = () => { st.rev = false; st.idx = (st.idx-1+DATA.length)%DATA.length; render(); };
+    document.getElementById("next").onclick = () => { st.rev = false; st.idx = (st.idx+1)%DATA.length; render(); };
+    return;
+  }
+
+  if (st.mode === "quiz") {
+    const it = DATA[st.order[st.idx]];
+    if (st.qItem !== it.id || st.qDir !== st.dir) {
+      st.qItem = it.id; st.qDir = st.dir; st.qAns = null;
+      const sameCat = DATA.filter(x => x.id !== it.id && x.cat === it.cat);
+      const others = shuf(DATA.filter(x => x.id !== it.id && x.cat !== it.cat));
+      const pool = shuf(sameCat).concat(others).slice(0, 3);
+      st.qOpts = shuf([it].concat(pool));
+    }
+    const prompt = st.dir === "t2d" ? it.term : it.def;
+    v.innerHTML = `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="cat">${esc(it.cat)}</span>
+          <span style="font-size:12px;color:var(--muted);font-weight:700;">Ұпай: ${st.qOk}/${st.qTot}</span>
+        </div>
+        <div class="big" style="font-size:21px;">${esc(prompt)}</div>
+        ${st.qOpts.map((o, i) => {
+          let cls = "opt";
+          if (st.qAns !== null) {
+            if (o.id === it.id) cls += " correct";
+            else if (o.id === st.qAns) cls += " wrong";
+          }
+          const lbl = st.dir === "t2d" ? o.def : o.term;
+          return `<button class="${cls}" data-id="${o.id}" ${st.qAns !== null ? "disabled" : ""}>${String.fromCharCode(65+i)}) ${esc(lbl)}</button>`;
+        }).join("")}
+        ${st.qAns !== null ? `<div class="hook" style="margin-top:8px;">💡 ${esc(it.hook)}</div><button class="btn btn-primary" id="qn">Келесі →</button>` : ""}
+      </div>`;
+    v.querySelectorAll(".opt").forEach(b => {
+      b.onclick = () => {
+        const oid = Number(b.getAttribute("data-id"));
+        st.qAns = oid; st.qTot += 1;
+        if (oid === it.id) { st.qOk += 1; st.known[it.id] = true; save(); }
+        render();
+      };
+    });
+    const qn = document.getElementById("qn");
+    if (qn) qn.onclick = () => { st.idx = (st.idx+1)%DATA.length; st.qItem = null; render(); };
+    return;
+  }
+
+  // match mode
+  if (!st.mRound.length) newMatchRound();
+  const allDone = Object.keys(st.mDone).length === st.mRound.length;
+  v.innerHTML = `
+    <div class="card">
+      <div style="text-align:center;font-size:13px;color:var(--muted);margin-bottom:10px;">Термин мен оның дұрыс мағынасын жұптастырыңыз (6 жұп)</div>
+      <div class="m-grid">
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          ${st.mRound.map(x => `<button class="m-btn ${st.mDone[x.id] ? "done" : (st.mSelT === x.id ? (st.mErr ? "err" : "sel") : "")}" data-t="${x.id}" ${st.mDone[x.id] ? "disabled" : ""}>${esc(x.term)}</button>`).join("")}
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          ${st.mDefs.map(x => `<button class="m-btn ${st.mDone[x.id] ? "done" : (st.mSelD === x.id ? (st.mErr ? "err" : "sel") : "")}" data-d="${x.id}" ${st.mDone[x.id] ? "disabled" : ""}>${esc(x.def)}</button>`).join("")}
+        </div>
+      </div>
+      ${allDone ? `<button class="btn btn-primary" id="nextRound">Келесі 6 жұп →</button>` : ""}
+    </div>`;
+
+  function tryCheck() {
+    if (st.mSelT && st.mSelD) {
+      if (st.mSelT === st.mSelD) {
+        st.mDone[st.mSelT] = true;
+        st.known[st.mSelT] = true;
+        save();
+        st.mSelT = null; st.mSelD = null; st.mErr = false;
+        render();
+      } else {
+        st.mErr = true;
+        render();
+        setTimeout(() => { st.mSelT = null; st.mSelD = null; st.mErr = false; render(); }, 450);
+      }
+    } else {
+      render();
+    }
+  }
+  v.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { st.mSelT = Number(b.getAttribute("data-t")); st.mErr = false; tryCheck(); });
+  v.querySelectorAll("[data-d]").forEach(b => b.onclick = () => { st.mSelD = Number(b.getAttribute("data-d")); st.mErr = false; tryCheck(); });
+  const nr = document.getElementById("nextRound");
+  if (nr) nr.onclick = () => { newMatchRound(); render(); };
+}
+
+document.querySelectorAll(".tab").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+  b.classList.add("active");
+  st.mode = b.getAttribute("data-m");
+  st.showTable = false;
+  st.rev = false;
+  st.qItem = null;
+  if (st.mode === "match") newMatchRound();
+  render();
+});
+document.querySelectorAll(".chip").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".chip").forEach(x => x.classList.remove("active"));
+  b.classList.add("active");
+  st.dir = b.getAttribute("data-d");
+  st.rev = false; st.qItem = null;
+  render();
+});
+document.getElementById("toggleList").onclick = () => { st.showTable = !st.showTable; render(); };
+document.getElementById("shuf").onclick = () => { st.order = shuf(st.order); st.idx = 0; st.rev = false; st.qItem = null; if (st.mode === "match") newMatchRound(); render(); };
+document.getElementById("rst").onclick = () => { if (!confirm("Прогресті нөлдейсіз бе?")) return; st.known = {}; st.qOk = 0; st.qTot = 0; save(); render(); };
+render();
+</script>
+</body>
+</html>
